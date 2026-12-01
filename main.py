@@ -5,7 +5,6 @@ from fastapi.responses import RedirectResponse
 from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy.exc import IntegrityError
 from pwdlib import PasswordHash
-from streamlit import user
 
 from services.weather import Weather
 from database.database import Base, engine, SessionLocal
@@ -48,8 +47,6 @@ def register_page(request: Request):
 @app.post("/register")
 def register_page(request: Request, username: str = Form(...), password: str = Form(...)):
     db = SessionLocal()
-    hashed_password = password_hash.hash(password)
-    new_user = User(username=username, password=password)
 
     try:
         existing_user = db.query(User).filter(
