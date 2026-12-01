@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — Погода сегодня</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="auth-card">
+        <a class="auth-brand" href="/" aria-label="Погода сегодня">
+            <span class="auth-brand-icon" aria-hidden="true">☀</span>
+            <span>Погода <strong>сегодня</strong></span>
+        </a>
+
+        <p class="eyebrow">Присоединяйтесь</p>
+        <h1>Создать аккаунт</h1>
+        <p class="auth-description">Зарегистрируйтесь, чтобы смотреть погоду.</p>
+
+        {% if error %}
+        <p class="form-message" role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if message %}
+        <p class="form-message form-message-success" role="status">{{ message }}</p>
+        {% endif %}
+
+        <form class="auth-form" action="/register" method="post">
+            <label for="username">Логин</label>
+            <input id="username" name="username" type="text" placeholder="Придумайте логин"
+                   autocomplete="username" required>
+
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" placeholder="Придумайте пароль"
+                   autocomplete="new-password" required>
+
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+
+        <p class="auth-switch">Уже есть аккаунт? <a href="/login">Войти</a></p>
+    </main>
+</body>
+</html>
